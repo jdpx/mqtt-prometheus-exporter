@@ -1,0 +1,6 @@
+{
+  "bind_keys": {
+    "AA:BB:CC:DD:EE:FF": "0123456789abcdef0123456789abcdef",
+    "33:44:55:66:77:88": "fedcba9876543210fedcba9876543210"
+  }
+}

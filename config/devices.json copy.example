@@ -1,0 +1,39 @@
+{
+  "devices": [
+    {
+      "mac_address": "AA:BB:CC:DD:EE:FF",
+      "device_name": "Living Room H&T",
+      "friendly_name": "Living Room",
+      "device_type": "shelly_blu_ht",
+      "location": "living_room",
+      "topics": [
+        "shellyblut/AA:BB:CC:DD:EE:FF/events",
+        "shellyblut/AA:BB:CC:DD:EE:FF/sensors/#"
+      ]
+    },
+    {
+      "mac_address": "11:22:33:44:55:66",
+      "device_name": "Bedroom TRV",
+      "friendly_name": "Bedroom TRV",
+      "device_type": "tado_trv",
+      "location": "bedroom",
+      "topics": ["tado/11:22:33:44:55:66/#"]
+    },
+    {
+      "mac_address": "7c:c6:b6:ad:c6:2b",
+      "device_name": "Shed Door Sensor",
+      "friendly_name": "Shed Door",
+      "device_type": "shelly_blu_door",
+      "location": "shed",
+      "topics": ["shellies/shellyblugw-08d1f9044de4/sensor/door_XB137192910210603"]
+    },
+    {
+      "mac_address": "99:88:77:66:55:44",
+      "device_name": "Airthings View Plus",
+      "friendly_name": "Air Quality Monitor",
+      "device_type": "airthings",
+      "location": "living_room",
+      "topics": ["airthings/99:88:77:66:55:44/#"]
+    }
+  ]
+}
