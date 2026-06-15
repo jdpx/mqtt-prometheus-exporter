@@ -8,6 +8,7 @@ type Device struct {
 	DeviceType   string   `json:"device_type"`
 	Location     string   `json:"location"`
 	Topics       []string `json:"topics"`
+	BindKey      string   `json:"bind_key,omitempty"` // Shelly BLU bind key if applicable
 }
 
 // DeviceConfig holds the device configuration
@@ -15,7 +16,7 @@ type DeviceConfig struct {
 	Devices []Device `json:"devices"`
 }
 
-// ShellyBindKeys holds the bind keys for Shelly BLU devices
+// ShellyBindKeys holds the bind keys for Shelly BLU devices (kept for backwards compatibility)
 type ShellyBindKeys struct {
 	BindKeys map[string]string `json:"bind_keys"`
 }

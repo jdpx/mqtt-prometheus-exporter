@@ -44,16 +44,13 @@ type Exporter struct {
 // New creates a new MQTT exporter
 func New(cfg Config) (*Exporter, error) {
 	// Load device configuration
-	deviceConfig, err := config.LoadDeviceConfig(cfg.DeviceConfigPath)
+	deviceConfig, err := config.LoadDeviceConfig(cfg)
 	if err != nil {
 		return nil, fmt.Errorf("failed to load device config: %w", err)
 	}
 
-	// Load Shelly bind keys
-	shellyBindKeys, err := config.LoadShellyBindKeys(cfg.ShellyBindKeysPath)
-	if err != nil {
-		return nil, fmt.Errorf("failed to load Shelly bind keys: %w", err)
-	}
+	// Extract Shelly bind keys from device configuration
+	shellyBindKeys := config.ExtractShellyBindKeys(deviceConfig)
 
 	// Create MQTT client
 	mqttClient, err := mqtt.NewClient(cfg, deviceConfig, shellyBindKeys)

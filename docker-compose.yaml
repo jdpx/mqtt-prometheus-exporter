@@ -1,0 +1,20 @@
+version: "3.9"
+services:
+  mqtt-exporter:
+    image: ghcr.io/jdpx/mqtt_prometheus_exporter:latest
+    container_name: mqtt-exporter
+    restart: unless-stopped
+    environment:
+      - LISTEN_ADDR=:9000
+      - LOG_LEVEL=info
+      - LOG_FORMAT=json
+      - MQTT_BROKER=tcp://192.168.60.10:1883
+      - MQTT_USERNAME=jdpx-admin
+      - MQTT_PASSWORD=YZYE3B6NnV9AGi8sD
+      - MQTT_CLIENT_ID=mqtt_exporter
+      - DEVICE_CONFIG_PATH=/config/devices.json
+      - SHELLY_BIND_KEYS_PATH=/config/shelly_bind_keys.json
+    volumes:
+      - ./config:/config:ro
+    ports:
+      - "9000:9000"
